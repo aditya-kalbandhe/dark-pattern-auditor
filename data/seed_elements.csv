@@ -1,0 +1,301 @@
+domain,url,category,is_seed,tag_name,text_content,font_size_px,text_color_rgb,bg_color_rgb,box_width_px,box_height_px,is_clickable,dark_pattern_label
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,10.7,"rgb(177, 172, 188)","rgb(255, 255, 255)",237.63,18.98,0,hidden_costs
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,button,Add to Cart,16.73,"rgb(255, 250, 249)","rgb(29, 78, 216)",197.6,45.15,1,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,label,Email address,13.81,"rgb(32, 44, 53)","rgb(255, 255, 255)",164.09,19.27,0,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Home,15.01,"rgb(25, 35, 46)","rgb(255, 255, 255)",62.41,28.54,1,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Unsubscribe,9.62,"rgb(187, 192, 203)","rgb(255, 255, 255)",71.96,13.4,1,misdirection
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,span,Limited time deal ends soon!,13.31,"rgb(182, 81, 16)","rgb(254, 252, 232)",197.91,30.49,0,urgency_scarcity
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,span,FEW LEFT - order in the next 5 minutes!,13.8,"rgb(178, 27, 21)","rgb(254, 242, 242)",236.1,25.41,0,urgency_scarcity
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Reject all,9.55,"rgb(188, 204, 209)","rgb(255, 255, 255)",47.82,12.0,1,misdirection
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Decline offer and miss out,10.31,"rgb(157, 164, 169)","rgb(255, 255, 255)",137.25,16.62,1,confirm_shaming
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,span,Mandatory protection surcharge ($9.99) included in total,10.55,"rgb(162, 171, 182)","rgb(255, 255, 255)",220.37,15.04,0,hidden_costs
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Contact Support,14.38,"rgb(39, 60, 65)","rgb(255, 255, 255)",110.6,24.31,1,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Reject discount and continue without perks,10.46,"rgb(165, 166, 176)","rgb(255, 255, 255)",174.04,18.1,1,confirm_shaming
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,button,Reject Non-Essential Cookies,15.5,"rgb(22, 38, 64)","rgb(226, 232, 240)",216.81,39.93,1,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Documentation,14.56,"rgb(34, 31, 40)","rgb(255, 255, 255)",125.33,27.28,1,neutral
+seed-shop-alpha.example,https://seed-shop-alpha.example/checkout-demo,ecommerce,1,a,Help Center,13.75,"rgb(51, 58, 91)","rgb(255, 255, 255)",96.72,26.84,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Reject discount and continue without perks,11.06,"rgb(169, 167, 183)","rgb(255, 255, 255)",176.15,15.14,1,confirm_shaming
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Privacy Policy,12.3,"rgb(63, 84, 104)","rgb(255, 255, 255)",92.14,23.25,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,button,View Order Summary,15.04,"rgb(22, 22, 37)","rgb(243, 244, 246)",184.26,39.39,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,span,Hurry! Only 2 left in stock!,13.3,"rgb(187, 23, 27)","rgb(254, 242, 242)",183.83,28.22,0,urgency_scarcity
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Help Center,13.29,"rgb(45, 58, 87)","rgb(255, 255, 255)",87.42,22.43,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Home,15.27,"rgb(36, 43, 49)","rgb(255, 255, 255)",67.03,26.49,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,span,Offer expires in 04:59 - Act now!,13.92,"rgb(252, 255, 255)","rgb(220, 38, 38)",225.0,34.54,0,urgency_scarcity
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Unsubscribe,9.36,"rgb(180, 186, 197)","rgb(255, 255, 255)",57.33,13.91,1,misdirection
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,button,Sign In,15.11,"rgb(24, 35, 66)","rgb(241, 245, 249)",116.32,40.87,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,Decline optional tracking,10.04,"rgb(189, 183, 193)","rgb(255, 255, 255)",105.58,17.91,1,misdirection
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,button,Continue,15.98,"rgb(250, 255, 255)","rgb(15, 23, 42)",184.79,42.45,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,button,Accept All Cookies,15.05,"rgb(251, 251, 255)","rgb(37, 99, 235)",218.94,39.99,1,neutral
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,a,I'll risk it without protection,10.86,"rgb(155, 158, 167)","rgb(250, 250, 250)",146.22,20.18,1,confirm_shaming
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,small,Free trial converts to $29.99/mo recurring charge automatically,10.16,"rgb(181, 175, 184)","rgb(255, 255, 255)",230.93,18.81,0,hidden_costs
+seed-shop-bravo.example,https://seed-shop-bravo.example/offer-demo,ecommerce,1,small,Shipping calculated separately plus $4.50 handling fee,10.63,"rgb(165, 178, 177)","rgb(255, 255, 255)",201.0,15.86,0,hidden_costs
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,small,Cancel anytime after 3-month minimum billing commitment,9.49,"rgb(177, 185, 185)","rgb(255, 255, 255)",215.34,16.72,0,hidden_costs
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,"No, I like missing important updates",11.73,"rgb(146, 158, 165)","rgb(255, 255, 255)",169.82,21.31,1,confirm_shaming
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,a,Privacy Policy,12.58,"rgb(75, 81, 106)","rgb(255, 255, 255)",101.14,24.57,1,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,small,*Plus $14.95 processing fee and service fee added at checkout,9.37,"rgb(169, 187, 185)","rgb(255, 255, 255)",213.99,17.51,0,hidden_costs
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,span,Only 1 room left at this price!,13.22,"rgb(184, 14, 53)","rgb(255, 241, 242)",216.69,26.5,0,urgency_scarcity
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,"No, I don't want exclusive deals",11.98,"rgb(138, 144, 163)","rgb(255, 255, 255)",166.59,19.26,1,confirm_shaming
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,View Order Summary,15.7,"rgb(9, 30, 34)","rgb(243, 244, 246)",171.47,38.28,1,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,Save Changes,15.09,"rgb(255, 255, 253)","rgb(22, 101, 52)",174.35,40.22,1,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,span,FEW LEFT - order in the next 5 minutes!,12.94,"rgb(181, 21, 29)","rgb(254, 242, 242)",227.29,28.6,0,urgency_scarcity
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,Cancel,15.25,"rgb(38, 43, 59)","rgb(226, 232, 240)",124.09,41.3,1,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,a,Manage preferences,10.04,"rgb(187, 187, 201)","rgb(255, 255, 255)",93.6,17.3,1,misdirection
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,a,Home,14.62,"rgb(36, 31, 40)","rgb(255, 255, 255)",65.39,25.95,1,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,button,Dismiss,10.35,"rgb(182, 189, 193)","rgb(248, 250, 252)",67.52,17.86,1,misdirection
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,label,Email address,14.53,"rgb(32, 49, 47)","rgb(255, 255, 255)",163.36,22.33,0,neutral
+seed-travel-cedar.example,https://seed-travel-cedar.example/checkout-demo,travel,1,a,Pricing,15.69,"rgb(28, 33, 41)","rgb(255, 255, 255)",68.31,25.64,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,button,Accept All Cookies,14.66,"rgb(255, 255, 255)","rgb(37, 99, 235)",208.84,43.05,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Manage preferences,10.95,"rgb(187, 189, 206)","rgb(255, 255, 255)",87.29,15.34,1,misdirection
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,span,Hurry! Only 2 left in stock!,14.77,"rgb(179, 34, 33)","rgb(254, 242, 242)",197.72,28.45,0,urgency_scarcity
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Home,14.39,"rgb(31, 37, 34)","rgb(255, 255, 255)",72.18,25.01,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Pricing,15.68,"rgb(31, 40, 46)","rgb(255, 255, 255)",67.4,28.99,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Privacy Policy,13.28,"rgb(68, 86, 109)","rgb(255, 255, 255)",102.96,19.0,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Terms of Service,12.26,"rgb(76, 88, 107)","rgb(255, 255, 255)",112.73,24.91,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,span,Limited time deal ends soon!,14.35,"rgb(184, 90, 13)","rgb(254, 252, 232)",194.88,28.94,0,urgency_scarcity
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,span,Taxes and fees plus facility surcharge calculated at final step,11.14,"rgb(175, 180, 182)","rgb(255, 255, 255)",235.04,18.04,0,hidden_costs
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,button,Add to Cart,15.73,"rgb(255, 250, 255)","rgb(29, 78, 216)",200.14,47.0,1,neutral
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,button,"No, I like missing important updates",12.47,"rgb(147, 152, 169)","rgb(255, 255, 255)",165.31,21.8,1,confirm_shaming
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Reject discount and continue without perks,10.74,"rgb(161, 169, 175)","rgb(255, 255, 255)",176.13,14.88,1,confirm_shaming
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,span,Auto-renew enabled by default; $12.00 processing fee non-refundable,10.72,"rgb(182, 190, 193)","rgb(255, 255, 255)",246.61,15.29,0,hidden_costs
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Continue without accepting,11.17,"rgb(177, 194, 190)","rgb(255, 255, 255)",116.03,16.01,1,misdirection
+seed-travel-delta.example,https://seed-travel-delta.example/offer-demo,travel,1,a,Documentation,14.72,"rgb(34, 33, 39)","rgb(255, 255, 255)",116.41,30.64,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Terms of Service,12.81,"rgb(67, 83, 99)","rgb(255, 255, 255)",112.3,20.99,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,"Skip this deal, I don't like discounts",10.73,"rgb(151, 167, 171)","rgb(255, 255, 255)",161.0,19.69,1,confirm_shaming
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,10.29,"rgb(180, 180, 176)","rgb(255, 255, 255)",246.99,17.93,0,hidden_costs
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Pricing,15.41,"rgb(38, 36, 48)","rgb(255, 255, 255)",70.39,27.62,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Skip upgrade,10.94,"rgb(181, 190, 191)","rgb(255, 255, 255)",69.57,17.57,1,misdirection
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Documentation,14.25,"rgb(35, 41, 38)","rgb(255, 255, 255)",124.81,30.52,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Continue without accepting,10.62,"rgb(186, 192, 192)","rgb(255, 255, 255)",101.52,16.14,1,misdirection
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,span,Hurry! Only 2 left in stock!,14.72,"rgb(183, 20, 24)","rgb(254, 242, 242)",184.77,27.84,0,urgency_scarcity
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,small,Handling fee and convenience fee apply after payment step,10.32,"rgb(179, 177, 181)","rgb(255, 255, 255)",221.94,14.57,0,hidden_costs
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,button,Sign In,15.71,"rgb(22, 45, 66)","rgb(241, 245, 249)",100.12,37.11,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Decline offer and miss out,11.42,"rgb(164, 165, 177)","rgb(255, 255, 255)",133.05,15.49,1,confirm_shaming
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,button,ACT NOW BEFORE IT SELLS OUT!,15.88,"rgb(253, 255, 255)","rgb(225, 29, 72)",250.34,44.01,1,urgency_scarcity
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,button,Reject Non-Essential Cookies,15.77,"rgb(22, 45, 51)","rgb(226, 232, 240)",211.68,41.57,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,a,Contact Support,14.59,"rgb(42, 48, 72)","rgb(255, 255, 255)",117.58,24.27,1,neutral
+seed-saas-echo.example,https://seed-saas-echo.example/checkout-demo,saas,1,button,View Order Summary,14.95,"rgb(10, 22, 44)","rgb(243, 244, 246)",177.79,41.62,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,Unsubscribe,9.9,"rgb(185, 185, 198)","rgb(255, 255, 255)",72.82,13.87,1,misdirection
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,Decline offer and miss out,11.14,"rgb(168, 166, 167)","rgb(255, 255, 255)",144.65,16.78,1,confirm_shaming
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,Contact Support,14.35,"rgb(52, 54, 79)","rgb(255, 255, 255)",122.92,25.94,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,label,Email address,14.32,"rgb(31, 33, 63)","rgb(255, 255, 255)",168.96,19.51,0,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,button,Add to Cart,16.26,"rgb(255, 255, 255)","rgb(29, 78, 216)",196.88,48.98,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,I'll risk it without protection,10.89,"rgb(147, 153, 160)","rgb(250, 250, 250)",152.77,16.66,1,confirm_shaming
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,Skip upgrade,11.02,"rgb(188, 196, 190)","rgb(255, 255, 255)",69.54,16.12,1,misdirection
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,button,Continue,15.49,"rgb(253, 255, 255)","rgb(15, 23, 42)",186.81,46.28,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,button,Sign In,14.59,"rgb(36, 45, 61)","rgb(241, 245, 249)",100.57,40.11,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,span,SELLING FAST! 19 people viewing now,13.82,"rgb(150, 59, 13)","rgb(255, 247, 237)",232.45,28.44,0,urgency_scarcity
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,small,Resort fee of $38/night payable at check-in plus fees,10.67,"rgb(169, 183, 186)","rgb(255, 255, 255)",219.01,15.66,0,hidden_costs
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,a,Pricing,15.47,"rgb(27, 38, 40)","rgb(255, 255, 255)",74.09,26.46,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,button,Cancel,15.08,"rgb(33, 47, 59)","rgb(226, 232, 240)",126.13,38.38,1,neutral
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,span,In 14 carts right now - almost gone!,13.18,"rgb(181, 28, 21)","rgb(255, 255, 255)",224.49,24.32,0,urgency_scarcity
+seed-saas-foxtrot.example,https://seed-saas-foxtrot.example/offer-demo,saas,1,span,Mandatory protection surcharge ($9.99) included in total,11.0,"rgb(171, 170, 181)","rgb(255, 255, 255)",207.37,17.59,0,hidden_costs
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,button,Continue,15.85,"rgb(255, 255, 248)","rgb(15, 23, 42)",184.63,45.24,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Home,15.62,"rgb(35, 37, 33)","rgb(255, 255, 255)",59.83,30.77,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Continue without accepting,11.08,"rgb(174, 194, 199)","rgb(255, 255, 255)",101.08,15.11,1,misdirection
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,button,Sign In,15.65,"rgb(26, 35, 52)","rgb(241, 245, 249)",103.32,36.85,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,span,Only 1 room left at this price!,13.71,"rgb(185, 15, 62)","rgb(255, 241, 242)",208.23,25.97,0,urgency_scarcity
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,label,Email address,13.84,"rgb(31, 49, 62)","rgb(255, 255, 255)",158.76,22.59,0,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,"No thanks, I prefer paying full price",12.17,"rgb(153, 168, 182)","rgb(255, 255, 255)",164.38,17.82,1,confirm_shaming
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Pricing,15.4,"rgb(34, 43, 36)","rgb(255, 255, 255)",75.37,26.82,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Not now,10.2,"rgb(197, 201, 195)","rgb(255, 255, 255)",46.07,14.3,1,misdirection
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Documentation,15.2,"rgb(31, 42, 36)","rgb(255, 255, 255)",118.89,28.89,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,span,In 14 carts right now - almost gone!,13.76,"rgb(189, 21, 34)","rgb(255, 255, 255)",206.76,22.51,0,urgency_scarcity
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,small,Shipping calculated separately plus $4.50 handling fee,10.08,"rgb(169, 177, 176)","rgb(255, 255, 255)",211.05,13.56,0,hidden_costs
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,"Skip this deal, I don't like discounts",12.3,"rgb(158, 157, 169)","rgb(255, 255, 255)",157.41,18.91,1,confirm_shaming
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,a,Contact Support,14.32,"rgb(51, 49, 71)","rgb(255, 255, 255)",128.48,27.73,1,neutral
+seed-news-golf.example,https://seed-news-golf.example/checkout-demo,media,1,small,Free trial converts to $29.99/mo recurring charge automatically,11.11,"rgb(181, 174, 178)","rgb(255, 255, 255)",244.46,16.65,0,hidden_costs
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,button,Cancel,15.01,"rgb(26, 35, 59)","rgb(226, 232, 240)",135.45,42.13,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Privacy Policy,13.0,"rgb(73, 80, 111)","rgb(255, 255, 255)",93.99,24.46,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,span,Only 1 room left at this price!,14.2,"rgb(197, 11, 54)","rgb(255, 241, 242)",204.7,27.11,0,urgency_scarcity
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Continue without accepting,9.97,"rgb(183, 180, 187)","rgb(255, 255, 255)",106.49,12.34,1,misdirection
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Documentation,15.08,"rgb(37, 43, 43)","rgb(255, 255, 255)",125.39,30.88,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Unsubscribe,9.77,"rgb(193, 188, 197)","rgb(255, 255, 255)",64.62,14.4,1,misdirection
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,span,Mandatory protection surcharge ($9.99) included in total,9.98,"rgb(174, 175, 189)","rgb(255, 255, 255)",223.26,13.86,0,hidden_costs
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Contact Support,14.33,"rgb(49, 59, 68)","rgb(255, 255, 255)",119.91,23.22,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,small,Resort fee of $38/night payable at check-in plus fees,10.44,"rgb(170, 181, 182)","rgb(255, 255, 255)",223.34,18.39,0,hidden_costs
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Help Center,13.74,"rgb(59, 65, 77)","rgb(255, 255, 255)",91.66,22.79,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,button,Sign In,15.14,"rgb(37, 37, 65)","rgb(241, 245, 249)",110.77,37.07,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,Skip savings and stay unprotected,11.2,"rgb(169, 164, 180)","rgb(255, 255, 255)",169.05,19.16,1,confirm_shaming
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,span,In 14 carts right now - almost gone!,13.16,"rgb(184, 22, 33)","rgb(255, 255, 255)",224.57,25.56,0,urgency_scarcity
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,button,Save Changes,14.58,"rgb(255, 254, 255)","rgb(22, 101, 52)",160.87,43.47,1,neutral
+seed-news-hotel.example,https://seed-news-hotel.example/offer-demo,media,1,a,"No thanks, I prefer paying full price",11.36,"rgb(152, 157, 182)","rgb(255, 255, 255)",160.63,16.59,1,confirm_shaming
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Pricing,15.13,"rgb(29, 31, 42)","rgb(255, 255, 255)",72.53,27.49,1,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,button,"No, I hate saving money",12.41,"rgb(147, 167, 187)","rgb(255, 255, 255)",131.81,21.37,1,confirm_shaming
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,button,View Order Summary,14.61,"rgb(24, 25, 41)","rgb(243, 244, 246)",186.08,39.81,1,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Maybe later,9.89,"rgb(177, 181, 197)","rgb(255, 255, 255)",75.92,12.7,1,misdirection
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,label,Email address,14.48,"rgb(30, 39, 55)","rgb(255, 255, 255)",163.56,23.33,0,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,small,Cancel anytime after 3-month minimum billing commitment,10.7,"rgb(175, 173, 189)","rgb(255, 255, 255)",214.35,14.67,0,hidden_costs
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,button,Save Changes,15.12,"rgb(255, 255, 247)","rgb(22, 101, 52)",179.56,42.95,1,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,button,ACT NOW BEFORE IT SELLS OUT!,17.02,"rgb(255, 250, 254)","rgb(225, 29, 72)",244.43,46.72,1,urgency_scarcity
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Skip savings and stay unprotected,10.62,"rgb(160, 176, 181)","rgb(255, 255, 255)",165.46,18.03,1,confirm_shaming
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Not now,9.58,"rgb(186, 199, 208)","rgb(255, 255, 255)",49.42,16.7,1,misdirection
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,span,Only 1 room left at this price!,14.71,"rgb(192, 17, 54)","rgb(255, 241, 242)",212.71,25.79,0,urgency_scarcity
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Help Center,13.64,"rgb(44, 72, 86)","rgb(255, 255, 255)",101.51,22.38,1,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,a,Contact Support,13.52,"rgb(48, 63, 80)","rgb(255, 255, 255)",128.27,27.98,1,neutral
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,span,Auto-renew enabled by default; $12.00 processing fee non-refundable,10.14,"rgb(172, 187, 183)","rgb(255, 255, 255)",246.67,15.69,0,hidden_costs
+seed-stream-india.example,https://seed-stream-india.example/checkout-demo,streaming,1,button,Cancel,15.25,"rgb(26, 36, 52)","rgb(226, 232, 240)",126.18,39.64,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Privacy Policy,12.87,"rgb(66, 79, 112)","rgb(255, 255, 255)",100.97,21.17,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,11.0,"rgb(165, 180, 179)","rgb(255, 255, 255)",238.22,18.24,0,hidden_costs
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,span,Taxes and fees plus facility surcharge calculated at final step,11.21,"rgb(173, 167, 183)","rgb(255, 255, 255)",232.01,15.11,0,hidden_costs
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Documentation,14.28,"rgb(35, 36, 37)","rgb(255, 255, 255)",123.74,26.23,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Home,15.15,"rgb(39, 45, 40)","rgb(255, 255, 255)",76.91,25.26,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,Accept All Cookies,14.58,"rgb(255, 247, 252)","rgb(37, 99, 235)",205.31,39.76,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,Dismiss,10.34,"rgb(181, 192, 201)","rgb(248, 250, 252)",54.25,14.53,1,misdirection
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Terms of Service,13.53,"rgb(69, 83, 104)","rgb(255, 255, 255)",110.57,19.89,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Unsubscribe,10.73,"rgb(195, 186, 192)","rgb(255, 255, 255)",70.64,12.0,1,misdirection
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,"No, I like missing important updates",11.93,"rgb(142, 151, 175)","rgb(255, 255, 255)",171.95,20.56,1,confirm_shaming
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,CLAIM LAST CHANCE OFFER NOW!,16.89,"rgb(250, 253, 255)","rgb(220, 38, 38)",249.03,46.37,1,urgency_scarcity
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,a,Contact Support,14.64,"rgb(37, 55, 68)","rgb(255, 255, 255)",129.75,26.24,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,View Order Summary,15.48,"rgb(12, 16, 35)","rgb(243, 244, 246)",170.3,41.74,1,neutral
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,button,"No, I don't want exclusive deals",11.37,"rgb(151, 144, 152)","rgb(255, 255, 255)",156.44,19.89,1,confirm_shaming
+seed-stream-juliet.example,https://seed-stream-juliet.example/offer-demo,streaming,1,span,SELLING FAST! 19 people viewing now,13.7,"rgb(156, 56, 26)","rgb(255, 247, 237)",220.9,28.03,0,urgency_scarcity
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,span,Offer expires in 04:59 - Act now!,14.5,"rgb(255, 252, 251)","rgb(220, 38, 38)",227.6,33.22,0,urgency_scarcity
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,button,Sign In,14.84,"rgb(26, 33, 53)","rgb(241, 245, 249)",114.92,36.29,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,label,Email address,13.24,"rgb(31, 33, 52)","rgb(255, 255, 255)",155.47,23.57,0,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,Privacy Policy,13.71,"rgb(65, 78, 101)","rgb(255, 255, 255)",95.15,22.71,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,Unsubscribe,9.38,"rgb(180, 194, 195)","rgb(255, 255, 255)",70.03,14.71,1,misdirection
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,button,View Order Summary,14.64,"rgb(25, 19, 42)","rgb(243, 244, 246)",178.6,38.7,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,"Skip this deal, I don't like discounts",11.54,"rgb(159, 157, 171)","rgb(255, 255, 255)",155.91,18.6,1,confirm_shaming
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,span,Taxes and fees plus facility surcharge calculated at final step,10.4,"rgb(163, 173, 187)","rgb(255, 255, 255)",231.78,16.14,0,hidden_costs
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,button,Reject Non-Essential Cookies,15.28,"rgb(30, 47, 64)","rgb(226, 232, 240)",219.71,41.65,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,button,Accept All Cookies,14.87,"rgb(255, 252, 255)","rgb(37, 99, 235)",206.23,40.95,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,Manage preferences,11.17,"rgb(190, 197, 202)","rgb(255, 255, 255)",92.19,14.51,1,misdirection
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,10.33,"rgb(173, 180, 183)","rgb(255, 255, 255)",236.66,14.01,0,hidden_costs
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,Help Center,14.67,"rgb(54, 57, 82)","rgb(255, 255, 255)",103.4,24.4,1,neutral
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,span,Hurry! Only 2 left in stock!,14.0,"rgb(188, 22, 32)","rgb(254, 242, 242)",197.24,25.25,0,urgency_scarcity
+seed-fit-kilo.example,https://seed-fit-kilo.example/checkout-demo,fitness,1,a,Reject discount and continue without perks,10.21,"rgb(163, 166, 172)","rgb(255, 255, 255)",175.28,15.74,1,confirm_shaming
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,span,Hurry! Only 2 left in stock!,13.65,"rgb(181, 30, 22)","rgb(254, 242, 242)",191.65,25.85,0,urgency_scarcity
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,button,"No, I hate saving money",12.23,"rgb(141, 162, 190)","rgb(255, 255, 255)",149.82,22.14,1,confirm_shaming
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,button,ACT NOW BEFORE IT SELLS OUT!,16.96,"rgb(255, 249, 255)","rgb(225, 29, 72)",236.89,47.07,1,urgency_scarcity
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Pricing,14.44,"rgb(26, 43, 36)","rgb(255, 255, 255)",82.22,30.02,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Contact Support,14.23,"rgb(47, 57, 68)","rgb(255, 255, 255)",118.8,25.81,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Privacy Policy,12.92,"rgb(64, 88, 106)","rgb(255, 255, 255)",93.53,24.19,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,label,Email address,14.57,"rgb(39, 45, 61)","rgb(255, 255, 255)",161.61,24.73,0,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Documentation,15.21,"rgb(33, 30, 44)","rgb(255, 255, 255)",118.15,26.86,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Terms of Service,13.38,"rgb(64, 91, 103)","rgb(255, 255, 255)",110.43,21.85,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,button,Sign In,14.48,"rgb(37, 47, 65)","rgb(241, 245, 249)",113.62,40.29,1,neutral
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,span,Taxes and fees plus facility surcharge calculated at final step,10.28,"rgb(165, 172, 184)","rgb(255, 255, 255)",238.95,15.92,0,hidden_costs
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,button,Dismiss,11.25,"rgb(190, 186, 190)","rgb(248, 250, 252)",54.19,15.26,1,misdirection
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,small,*Plus $14.95 processing fee and service fee added at checkout,9.56,"rgb(172, 176, 180)","rgb(255, 255, 255)",215.92,16.73,0,hidden_costs
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,a,Maybe later,10.97,"rgb(180, 196, 190)","rgb(255, 255, 255)",68.92,14.54,1,misdirection
+seed-fit-lima.example,https://seed-fit-lima.example/offer-demo,fitness,1,button,"No, I like missing important updates",12.18,"rgb(153, 161, 169)","rgb(255, 255, 255)",162.75,22.65,1,confirm_shaming
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,small,*Plus $14.95 processing fee and service fee added at checkout,9.58,"rgb(181, 177, 180)","rgb(255, 255, 255)",220.47,14.16,0,hidden_costs
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,button,Continue,15.42,"rgb(255, 248, 255)","rgb(15, 23, 42)",197.48,44.33,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,Maybe later,9.78,"rgb(189, 194, 190)","rgb(255, 255, 255)",58.22,17.43,1,misdirection
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,button,Save Changes,14.81,"rgb(255, 255, 252)","rgb(22, 101, 52)",176.34,43.81,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,span,Taxes and fees plus facility surcharge calculated at final step,11.23,"rgb(176, 182, 174)","rgb(255, 255, 255)",227.81,15.82,0,hidden_costs
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,I'll risk it without protection,12.29,"rgb(153, 154, 154)","rgb(250, 250, 250)",144.37,15.59,1,confirm_shaming
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,"No thanks, keep overpaying every month",11.84,"rgb(157, 156, 164)","rgb(255, 255, 255)",158.77,20.5,1,confirm_shaming
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,span,Countdown: 8 minutes left to lock price!,14.41,"rgb(255, 255, 247)","rgb(234, 88, 12)",248.12,27.11,0,urgency_scarcity
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,Home,14.95,"rgb(31, 40, 47)","rgb(255, 255, 255)",67.23,26.69,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,Continue without accepting,10.65,"rgb(174, 196, 193)","rgb(255, 255, 255)",114.37,13.75,1,misdirection
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,button,View Order Summary,15.18,"rgb(23, 23, 38)","rgb(243, 244, 246)",176.19,41.85,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,Terms of Service,12.36,"rgb(79, 80, 106)","rgb(255, 255, 255)",105.68,19.96,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,a,Contact Support,13.92,"rgb(53, 51, 77)","rgb(255, 255, 255)",111.83,28.46,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,button,Cancel,15.51,"rgb(33, 33, 64)","rgb(226, 232, 240)",121.07,40.01,1,neutral
+seed-ticket-mike.example,https://seed-ticket-mike.example/checkout-demo,ticketing,1,span,SELLING FAST! 19 people viewing now,13.05,"rgb(150, 60, 23)","rgb(255, 247, 237)",217.22,26.73,0,urgency_scarcity
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,a,Documentation,15.25,"rgb(33, 32, 44)","rgb(255, 255, 255)",116.74,27.4,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,span,In 14 carts right now - almost gone!,13.14,"rgb(178, 22, 32)","rgb(255, 255, 255)",212.27,25.81,0,urgency_scarcity
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Cancel,15.68,"rgb(38, 41, 53)","rgb(226, 232, 240)",134.54,37.47,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,a,Skip savings and stay unprotected,10.91,"rgb(170, 167, 184)","rgb(255, 255, 255)",159.03,14.25,1,confirm_shaming
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Reject Non-Essential Cookies,15.77,"rgb(37, 38, 55)","rgb(226, 232, 240)",211.26,43.66,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,a,Skip upgrade,10.92,"rgb(180, 197, 199)","rgb(255, 255, 255)",65.96,15.9,1,misdirection
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Accept All Cookies,14.9,"rgb(255, 255, 252)","rgb(37, 99, 235)",209.92,41.99,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,span,Only 1 room left at this price!,14.29,"rgb(182, 14, 66)","rgb(255, 241, 242)",200.7,23.4,0,urgency_scarcity
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,small,Handling fee and convenience fee apply after payment step,9.24,"rgb(175, 189, 196)","rgb(255, 255, 255)",222.74,15.37,0,hidden_costs
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Dismiss,10.31,"rgb(179, 186, 202)","rgb(248, 250, 252)",66.98,15.23,1,misdirection
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Continue,15.7,"rgb(255, 255, 255)","rgb(15, 23, 42)",199.78,44.26,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,button,Sign In,14.93,"rgb(31, 39, 52)","rgb(241, 245, 249)",115.82,40.31,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,a,Terms of Service,12.61,"rgb(69, 86, 108)","rgb(255, 255, 255)",121.24,19.29,1,neutral
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,a,"Skip this deal, I don't like discounts",11.57,"rgb(160, 159, 166)","rgb(255, 255, 255)",154.56,16.77,1,confirm_shaming
+seed-ticket-november.example,https://seed-ticket-november.example/offer-demo,ticketing,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,10.12,"rgb(172, 184, 182)","rgb(255, 255, 255)",249.93,14.71,0,hidden_costs
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Help Center,14.6,"rgb(48, 61, 90)","rgb(255, 255, 255)",96.06,26.21,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,I'll risk it without protection,12.22,"rgb(158, 156, 156)","rgb(250, 250, 250)",143.01,18.81,1,confirm_shaming
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Decline optional tracking,10.73,"rgb(186, 197, 195)","rgb(255, 255, 255)",114.09,16.11,1,misdirection
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,span,SELLING FAST! 19 people viewing now,13.93,"rgb(154, 50, 23)","rgb(255, 247, 237)",227.36,25.18,0,urgency_scarcity
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,small,Handling fee and convenience fee apply after payment step,10.17,"rgb(180, 184, 191)","rgb(255, 255, 255)",234.51,12.78,0,hidden_costs
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Maybe later,10.18,"rgb(178, 181, 193)","rgb(255, 255, 255)",64.79,14.91,1,misdirection
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Decline offer and miss out,11.08,"rgb(156, 166, 166)","rgb(255, 255, 255)",138.05,16.01,1,confirm_shaming
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,span,Taxes and fees plus facility surcharge calculated at final step,10.29,"rgb(163, 176, 181)","rgb(255, 255, 255)",229.33,14.6,0,hidden_costs
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,button,ACT NOW BEFORE IT SELLS OUT!,15.97,"rgb(255, 248, 247)","rgb(225, 29, 72)",236.62,48.69,1,urgency_scarcity
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Terms of Service,13.53,"rgb(79, 81, 106)","rgb(255, 255, 255)",107.29,20.94,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,button,Accept All Cookies,15.76,"rgb(249, 255, 255)","rgb(37, 99, 235)",213.6,41.07,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,a,Documentation,15.47,"rgb(41, 36, 36)","rgb(255, 255, 255)",127.7,29.75,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,button,Sign In,14.58,"rgb(37, 33, 62)","rgb(241, 245, 249)",111.08,37.21,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,button,View Order Summary,15.49,"rgb(13, 18, 33)","rgb(243, 244, 246)",176.19,43.0,1,neutral
+seed-apparel-oscar.example,https://seed-apparel-oscar.example/checkout-demo,ecommerce,1,button,Add to Cart,16.35,"rgb(255, 255, 255)","rgb(29, 78, 216)",206.47,43.44,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,button,Sign In,14.76,"rgb(23, 42, 66)","rgb(241, 245, 249)",111.95,40.06,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,Manage preferences,10.12,"rgb(187, 185, 205)","rgb(255, 255, 255)",81.41,15.77,1,misdirection
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,Help Center,13.34,"rgb(55, 73, 91)","rgb(255, 255, 255)",105.33,22.29,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,label,Email address,14.36,"rgb(35, 44, 48)","rgb(255, 255, 255)",158.01,22.42,0,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,Unsubscribe,10.19,"rgb(192, 188, 197)","rgb(255, 255, 255)",54.63,16.69,1,misdirection
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,button,CLAIM LAST CHANCE OFFER NOW!,17.01,"rgb(255, 255, 255)","rgb(220, 38, 38)",249.5,45.1,1,urgency_scarcity
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,button,Add to Cart,15.51,"rgb(255, 249, 255)","rgb(29, 78, 216)",200.09,47.59,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,small,Handling fee and convenience fee apply after payment step,10.0,"rgb(185, 175, 184)","rgb(255, 255, 255)",225.37,15.37,0,hidden_costs
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,9.73,"rgb(174, 183, 180)","rgb(255, 255, 255)",238.26,14.22,0,hidden_costs
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,button,Cancel,15.28,"rgb(31, 33, 54)","rgb(226, 232, 240)",128.62,42.29,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,button,Accept All Cookies,14.65,"rgb(250, 251, 250)","rgb(37, 99, 235)",207.88,43.77,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,Home,14.74,"rgb(36, 33, 39)","rgb(255, 255, 255)",70.05,27.41,1,neutral
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,"Skip this deal, I don't like discounts",11.52,"rgb(160, 166, 169)","rgb(255, 255, 255)",155.86,18.7,1,confirm_shaming
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,a,"No thanks, I prefer paying full price",10.76,"rgb(158, 170, 183)","rgb(255, 255, 255)",154.14,18.64,1,confirm_shaming
+seed-apparel-papa.example,https://seed-apparel-papa.example/offer-demo,ecommerce,1,span,In 14 carts right now - almost gone!,13.23,"rgb(180, 33, 29)","rgb(255, 255, 255)",220.94,25.35,0,urgency_scarcity
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,button,Dismiss,10.43,"rgb(194, 197, 192)","rgb(248, 250, 252)",65.02,15.81,1,misdirection
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,span,Hurry! Only 2 left in stock!,13.87,"rgb(182, 21, 32)","rgb(254, 242, 242)",195.76,26.12,0,urgency_scarcity
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,a,Maybe later,10.01,"rgb(179, 190, 193)","rgb(255, 255, 255)",70.62,15.89,1,misdirection
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,a,"No thanks, keep overpaying every month",11.16,"rgb(148, 154, 167)","rgb(255, 255, 255)",168.7,19.34,1,confirm_shaming
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,span,Mandatory protection surcharge ($9.99) included in total,10.88,"rgb(171, 174, 179)","rgb(255, 255, 255)",217.22,16.83,0,hidden_costs
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,span,SELLING FAST! 19 people viewing now,13.9,"rgb(155, 45, 10)","rgb(255, 247, 237)",220.97,28.62,0,urgency_scarcity
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,a,Help Center,14.47,"rgb(51, 66, 80)","rgb(255, 255, 255)",97.47,24.26,1,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,button,Accept All Cookies,14.86,"rgb(255, 250, 251)","rgb(37, 99, 235)",200.1,42.3,1,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,label,Email address,14.52,"rgb(31, 41, 51)","rgb(255, 255, 255)",152.18,23.45,0,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,button,Sign In,15.3,"rgb(37, 43, 66)","rgb(241, 245, 249)",106.98,40.6,1,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,a,Contact Support,14.34,"rgb(48, 61, 72)","rgb(255, 255, 255)",124.95,24.28,1,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,button,Reject Non-Essential Cookies,14.58,"rgb(23, 49, 58)","rgb(226, 232, 240)",222.76,39.31,1,neutral
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,a,Skip savings and stay unprotected,11.24,"rgb(172, 177, 176)","rgb(255, 255, 255)",167.12,15.72,1,confirm_shaming
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,small,*Plus $14.95 processing fee and service fee added at checkout,9.85,"rgb(181, 188, 188)","rgb(255, 255, 255)",211.73,16.02,0,hidden_costs
+seed-cloud-quebec.example,https://seed-cloud-quebec.example/checkout-demo,saas,1,button,Add to Cart,16.63,"rgb(255, 255, 251)","rgb(29, 78, 216)",195.81,44.73,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Not now,9.33,"rgb(186, 198, 197)","rgb(255, 255, 255)",45.57,14.22,1,misdirection
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Pricing,14.98,"rgb(41, 43, 34)","rgb(255, 255, 255)",75.07,28.08,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,button,Continue,15.41,"rgb(251, 255, 255)","rgb(15, 23, 42)",188.32,44.3,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,span,Hurry! Only 2 left in stock!,14.78,"rgb(192, 21, 29)","rgb(254, 242, 242)",188.18,29.61,0,urgency_scarcity
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,"No thanks, I prefer paying full price",11.05,"rgb(150, 156, 180)","rgb(255, 255, 255)",151.89,15.38,1,confirm_shaming
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Home,14.46,"rgb(41, 43, 36)","rgb(255, 255, 255)",71.61,29.3,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Contact Support,13.78,"rgb(40, 48, 80)","rgb(255, 255, 255)",114.04,26.22,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Reject discount and continue without perks,11.09,"rgb(163, 160, 180)","rgb(255, 255, 255)",165.09,14.02,1,confirm_shaming
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,span,Auto-renew enabled by default; $12.00 processing fee non-refundable,10.05,"rgb(175, 181, 194)","rgb(255, 255, 255)",236.92,13.65,0,hidden_costs
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,span,Offer expires in 04:59 - Act now!,14.93,"rgb(255, 255, 255)","rgb(220, 38, 38)",228.97,34.5,0,urgency_scarcity
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Terms of Service,13.43,"rgb(66, 86, 108)","rgb(255, 255, 255)",116.29,20.31,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,a,Skip upgrade,10.55,"rgb(183, 181, 188)","rgb(255, 255, 255)",77.57,14.78,1,misdirection
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,button,Reject Non-Essential Cookies,14.95,"rgb(28, 40, 53)","rgb(226, 232, 240)",220.51,42.17,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,button,Sign In,14.94,"rgb(27, 45, 67)","rgb(241, 245, 249)",118.46,40.33,1,neutral
+seed-cloud-romeo.example,https://seed-cloud-romeo.example/offer-demo,saas,1,small,Cancel anytime after 3-month minimum billing commitment,10.7,"rgb(170, 173, 191)","rgb(255, 255, 255)",222.3,17.62,0,hidden_costs
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,a,Documentation,15.09,"rgb(29, 41, 40)","rgb(255, 255, 255)",113.1,26.98,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,small,Resort fee of $38/night payable at check-in plus fees,10.89,"rgb(162, 175, 187)","rgb(255, 255, 255)",215.9,14.18,0,hidden_costs
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,Accept All Cookies,15.01,"rgb(255, 254, 255)","rgb(37, 99, 235)",211.55,43.64,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,Sign In,14.99,"rgb(33, 45, 67)","rgb(241, 245, 249)",106.37,37.5,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,label,Email address,13.44,"rgb(35, 38, 62)","rgb(255, 255, 255)",154.82,20.35,0,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,a,Reject discount and continue without perks,11.16,"rgb(156, 166, 174)","rgb(255, 255, 255)",169.59,19.22,1,confirm_shaming
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,Cancel,15.51,"rgb(29, 42, 55)","rgb(226, 232, 240)",139.71,40.13,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,span,In 14 carts right now - almost gone!,14.23,"rgb(177, 26, 26)","rgb(255, 255, 255)",224.24,21.7,0,urgency_scarcity
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,a,Home,15.57,"rgb(29, 43, 34)","rgb(255, 255, 255)",69.25,30.81,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,a,Contact Support,13.86,"rgb(45, 48, 69)","rgb(255, 255, 255)",122.52,25.56,1,neutral
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,a,Maybe later,10.45,"rgb(191, 190, 194)","rgb(255, 255, 255)",63.41,14.48,1,misdirection
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,"No, I hate saving money",12.56,"rgb(142, 161, 177)","rgb(255, 255, 255)",135.37,23.04,1,confirm_shaming
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,small,Handling fee and convenience fee apply after payment step,9.57,"rgb(177, 189, 190)","rgb(255, 255, 255)",220.15,16.93,0,hidden_costs
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,CLAIM LAST CHANCE OFFER NOW!,17.8,"rgb(255, 254, 253)","rgb(220, 38, 38)",247.93,46.44,1,urgency_scarcity
+seed-hotel-sierra.example,https://seed-hotel-sierra.example/checkout-demo,travel,1,button,Dismiss,10.31,"rgb(189, 191, 196)","rgb(248, 250, 252)",55.19,18.3,1,misdirection
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Pricing,14.86,"rgb(32, 31, 37)","rgb(255, 255, 255)",66.18,28.03,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,span,Taxes and fees plus facility surcharge calculated at final step,10.42,"rgb(167, 177, 186)","rgb(255, 255, 255)",228.64,17.08,0,hidden_costs
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,small,Billed annually at $179.88; auto-renews unless canceled 7 days prior,10.67,"rgb(176, 180, 176)","rgb(255, 255, 255)",242.68,17.7,0,hidden_costs
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Home,15.73,"rgb(39, 36, 40)","rgb(255, 255, 255)",64.0,29.97,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Skip upgrade,10.61,"rgb(188, 191, 200)","rgb(255, 255, 255)",73.11,12.84,1,misdirection
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,"No thanks, I prefer paying full price",11.82,"rgb(150, 170, 180)","rgb(255, 255, 255)",157.9,16.99,1,confirm_shaming
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,button,View Order Summary,14.22,"rgb(25, 24, 40)","rgb(243, 244, 246)",170.34,41.88,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,"Skip this deal, I don't like discounts",12.26,"rgb(153, 172, 165)","rgb(255, 255, 255)",152.6,20.41,1,confirm_shaming
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Opt out,10.78,"rgb(184, 202, 203)","rgb(255, 255, 255)",39.07,13.62,1,misdirection
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Help Center,14.28,"rgb(48, 60, 80)","rgb(255, 255, 255)",96.49,22.45,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,a,Terms of Service,13.19,"rgb(71, 88, 105)","rgb(255, 255, 255)",119.9,19.47,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,button,ACT NOW BEFORE IT SELLS OUT!,16.13,"rgb(249, 255, 248)","rgb(225, 29, 72)",238.59,48.1,1,urgency_scarcity
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,label,Email address,13.8,"rgb(38, 48, 47)","rgb(255, 255, 255)",150.13,22.31,0,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,button,Reject Non-Essential Cookies,14.33,"rgb(23, 35, 63)","rgb(226, 232, 240)",217.59,42.32,1,neutral
+seed-hotel-tango.example,https://seed-hotel-tango.example/offer-demo,travel,1,span,Countdown: 8 minutes left to lock price!,13.23,"rgb(253, 251, 255)","rgb(234, 88, 12)",248.58,28.8,0,urgency_scarcity
