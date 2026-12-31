@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS pages (
     category TEXT DEFAULT 'uncategorized',
     http_status INTEGER,
     is_seed INTEGER NOT NULL DEFAULT 0 CHECK (is_seed IN (0, 1)),
+    screenshot_path TEXT,
     scraped_at TEXT NOT NULL
 );
 
@@ -27,6 +28,8 @@ CREATE TABLE IF NOT EXISTS ui_elements (
     font_size_px REAL,
     text_color_rgb TEXT,
     bg_color_rgb TEXT,
+    box_x_px REAL,
+    box_y_px REAL,
     box_width_px REAL,
     box_height_px REAL,
     is_clickable INTEGER NOT NULL DEFAULT 0 CHECK (is_clickable IN (0, 1)),
@@ -59,7 +62,6 @@ def get_connection(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
-    # SQLite disables foreign key enforcement per connection unless explicitly enabled.
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
@@ -67,6 +69,17 @@ def get_connection(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
 def init_db(db_path: Path = DEFAULT_DB_PATH) -> None:
     with get_connection(db_path) as conn:
         conn.executescript(SCHEMA_SQL)
+        # Safe in-place migrations for existing local databases.
+        migrations = [
+            "ALTER TABLE pages ADD COLUMN screenshot_path TEXT;",
+            "ALTER TABLE ui_elements ADD COLUMN box_x_px REAL;",
+            "ALTER TABLE ui_elements ADD COLUMN box_y_px REAL;",
+        ]
+        for stmt in migrations:
+            try:
+                conn.execute(stmt)
+            except sqlite3.OperationalError:
+                pass
 
 
 def insert_page(
@@ -76,15 +89,16 @@ def insert_page(
     category: str = "uncategorized",
     http_status: Optional[int] = None,
     is_seed: int = 0,
+    screenshot_path: Optional[str] = None,
     scraped_at: Optional[str] = None,
 ) -> int:
     ts = scraped_at or utc_now_iso()
     cur = conn.execute(
         """
-        INSERT INTO pages (url, domain, category, http_status, is_seed, scraped_at)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO pages (url, domain, category, http_status, is_seed, screenshot_path, scraped_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
-        (url, domain, category, http_status, int(bool(is_seed)), ts),
+        (url, domain, category, http_status, int(bool(is_seed)), screenshot_path, ts),
     )
     return int(cur.lastrowid)
 
@@ -102,6 +116,8 @@ def insert_elements(
             el.get("font_size_px"),
             el.get("text_color_rgb"),
             el.get("bg_color_rgb"),
+            el.get("box_x_px"),
+            el.get("box_y_px"),
             el.get("box_width_px"),
             el.get("box_height_px"),
             int(bool(el.get("is_clickable", 0))),
@@ -115,10 +131,10 @@ def insert_elements(
         """
         INSERT INTO ui_elements (
             page_id, tag_name, text_content, font_size_px,
-            text_color_rgb, bg_color_rgb, box_width_px, box_height_px,
-            is_clickable, dark_pattern_label
+            text_color_rgb, bg_color_rgb, box_x_px, box_y_px,
+            box_width_px, box_height_px, is_clickable, dark_pattern_label
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         rows,
     )
@@ -159,6 +175,7 @@ def fetch_audited_pages(
         p.category,
         p.http_status,
         p.is_seed,
+        p.screenshot_path,
         p.scraped_at,
         a.manipulation_score,
         a.top_pattern,
@@ -188,7 +205,8 @@ def fetch_page_elements(page_id: int, db_path: Path = DEFAULT_DB_PATH) -> list[d
         p.url,
         p.domain,
         p.category,
-        p.is_seed
+        p.is_seed,
+        p.screenshot_path
     FROM ui_elements e
     JOIN pages p ON p.page_id = e.page_id
     WHERE e.page_id = ?
@@ -201,4 +219,4 @@ def fetch_page_elements(page_id: int, db_path: Path = DEFAULT_DB_PATH) -> list[d
 
 if __name__ == "__main__":
     init_db()
-    print(f"Database initialized at {DEFAULT_DB_PATH}")
+    print(f"Database initialized/migrated at {DEFAULT_DB_PATH}")

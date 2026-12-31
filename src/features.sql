@@ -6,11 +6,14 @@ WITH base_elements AS (
         p.domain,
         p.category,
         p.is_seed,
+        p.screenshot_path,
         e.tag_name,
         e.text_content,
         COALESCE(e.font_size_px, 14.0) AS font_size_px,
         COALESCE(e.text_color_rgb, 'rgb(0, 0, 0)') AS text_color_rgb,
         COALESCE(e.bg_color_rgb, 'rgb(255, 255, 255)') AS bg_color_rgb,
+        e.box_x_px,
+        e.box_y_px,
         COALESCE(e.box_width_px, 0.0) AS box_width_px,
         COALESCE(e.box_height_px, 0.0) AS box_height_px,
         COALESCE(e.box_width_px, 0.0) * COALESCE(e.box_height_px, 0.0) AS box_area_px,
@@ -20,7 +23,6 @@ WITH base_elements AS (
     JOIN pages p ON p.page_id = e.page_id
 ),
 font_ordered AS (
-    -- SQLite has no built-in MEDIAN(), so we rank font sizes per page to pick the middle row(s).
     SELECT
         page_id,
         font_size_px,
@@ -52,11 +54,14 @@ SELECT
     b.domain,
     b.category,
     b.is_seed,
+    b.screenshot_path,
     b.tag_name,
     b.text_content,
     b.font_size_px,
     b.text_color_rgb,
     b.bg_color_rgb,
+    b.box_x_px,
+    b.box_y_px,
     b.box_width_px,
     b.box_height_px,
     b.box_area_px,

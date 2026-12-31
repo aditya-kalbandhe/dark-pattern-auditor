@@ -1,4 +1,6 @@
 import argparse
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -6,9 +8,10 @@ from urllib.parse import urlparse
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
-from src.database import DEFAULT_DB_PATH, get_connection, init_db, insert_elements, insert_page
+from src.database import DEFAULT_DB_PATH, PROJECT_ROOT, get_connection, init_db, insert_elements, insert_page
 
-# Extracted directly inside the browser context so we get rendered styles and real bounding boxes.
+SCREENSHOTS_DIR = PROJECT_ROOT / "data" / "screenshots"
+
 EXTRACT_ELEMENTS_JS = """
 () => {
     const selectors = [
@@ -30,7 +33,6 @@ EXTRACT_ELEMENTS_JS = """
     ];
 
     function getEffectiveBgColor(el) {
-        // Walk up the DOM when an element has a transparent background so contrast math stays valid.
         let curr = el;
         while (curr && curr.nodeType === 1) {
             const bg = window.getComputedStyle(curr).backgroundColor;
@@ -70,7 +72,6 @@ EXTRACT_ELEMENTS_JS = """
         const text = rawText.replace(/\\s+/g, " ");
         if (!text || text.length < 2 || text.length > 260) continue;
 
-        // Skip wrapper containers that only duplicate child button/link text.
         if (el.children.length > 3 && !["button", "a"].includes(el.tagName.toLowerCase())) {
             continue;
         }
@@ -82,6 +83,8 @@ EXTRACT_ELEMENTS_JS = """
             font_size_px: Math.round(fontSize * 100) / 100,
             text_color_rgb: style.color || "rgb(0, 0, 0)",
             bg_color_rgb: getEffectiveBgColor(el),
+            box_x_px: Math.round(rect.left * 100) / 100,
+            box_y_px: Math.round(rect.top * 100) / 100,
             box_width_px: Math.round(rect.width * 100) / 100,
             box_height_px: Math.round(rect.height * 100) / 100,
             is_clickable: isClickable(el, style),
@@ -89,7 +92,6 @@ EXTRACT_ELEMENTS_JS = """
         });
     }
 
-    // Deduplicate identical text + geometry pairs from nested spans inside buttons.
     const unique = [];
     const keys = new Set();
     for (const item of results) {
@@ -123,6 +125,7 @@ def scrape_url(
     domain = extract_domain(url)
     http_status = None
     elements: list[dict[str, Any]] = []
+    screenshot_rel_path = None
     error_msg = None
 
     with sync_playwright() as p:
@@ -135,23 +138,27 @@ def scrape_url(
             ),
         )
         page = context.new_page()
-
-        # Dismiss browser-native alert/confirm dialogs so they do not stall the scrape.
         page.on("dialog", lambda dialog: dialog.dismiss())
 
         try:
             response = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
             http_status = response.status if response else None
 
-            # Wait briefly for client-side banners and cookie modals to render after initial load.
             try:
                 page.wait_for_load_state("networkidle", timeout=6000)
             except PlaywrightTimeoutError:
-                # Some ad-heavy pages never reach network idle; proceed with what is already rendered.
                 pass
 
             page.wait_for_timeout(1200)
             elements = page.evaluate(EXTRACT_ELEMENTS_JS)
+
+            SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+            safe_domain = re.sub(r"[^a-zA-Z0-9._-]", "_", domain)
+            ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            shot_file = SCREENSHOTS_DIR / f"{safe_domain}_{ts}.png"
+            # Viewport screenshot aligns directly with getBoundingClientRect() top/left coordinates.
+            page.screenshot(path=str(shot_file), full_page=False)
+            screenshot_rel_path = str(shot_file.relative_to(PROJECT_ROOT))
         except Exception as exc:
             error_msg = str(exc)
         finally:
@@ -169,6 +176,7 @@ def scrape_url(
                 category=category,
                 http_status=http_status,
                 is_seed=0,
+                screenshot_path=screenshot_rel_path,
             )
             insert_elements(conn, page_id, elements)
 
@@ -177,6 +185,7 @@ def scrape_url(
         "url": url,
         "domain": domain,
         "http_status": http_status,
+        "screenshot_path": screenshot_rel_path,
         "elements_count": len(elements),
         "elements": elements,
         "error": error_msg,
