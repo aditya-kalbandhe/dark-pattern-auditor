@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARK PATTERN AUDITOR // Forensic UX Instrument</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #09090B;
+      --surface: #111114;
+      --surface-2: #17171C;
+      --ink: #F4F2ED;
+      --muted: #8E8D8A;
+      --line: rgba(244, 242, 237, 0.11);
+      --line-strong: rgba(244, 242, 237, 0.22);
+      --volt: #D4FF00;
+      --crimson: #FF3B30;
+      --steel: #4B83F2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      background-image: radial-gradient(rgba(244, 242, 237, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+    .bento-card:hover { border-color: var(--line-strong); }
+    .bento-card::before, .bento-card::after {
+      content: '+';
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(244, 242, 237, 0.28);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .bento-card::before { top: 6px; left: 7px; }
+    .bento-card::after { bottom: 6px; right: 7px; }
+
+    .nav-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid transparent;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .overlay-box {
+      position: absolute;
+      border: 2px solid var(--crimson);
+      background: rgba(255, 59, 48, 0.10);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .overlay-box:hover, .overlay-box.active-box {
+      border-color: var(--volt);
+      background: rgba(212, 255, 0, 0.16);
+      z-index: 20;
+    }
+    .overlay-tag {
+      position: absolute;
+      top: -17px;
+      left: -2px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 5px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .overlay-box.active-box .overlay-tag {
+      background: var(--volt);
+      color: #09090B;
+    }
+    .xray-off .overlay-box {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateY(-100%); opacity: 0.2; }
+      50% { opacity: 0.95; }
+      100% { transform: translateY(260px); opacity: 0.1; }
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--volt), transparent);
+      animation: scanSweep 1.3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .node-row {
+      border-bottom: 1px solid rgba(244, 242, 237, 0.06);
+      transition: background 0.14s ease;
+    }
+    .node-row:hover { background: rgba(244, 242, 237, 0.04); }
+    .node-row.selected {
+      background: rgba(212, 255, 0, 0.08);
+      border-left: 2px solid var(--volt);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #27272A; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D4FF00] selection:text-[#09090B]">
+
+  <!-- Top Command Bar -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-7 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-7 h-7 bg-[#D4FF00] text-[#09090B] flex items-center justify-center mono font-bold text-xs flex-shrink-0">
+          DP
+        </div>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-bold tracking-tight text-sm sm:text-base text-[#F4F2ED] truncate">DARK PATTERN AUDITOR</span>
+          <span class="hidden sm:inline-block mono text-[10px] px-1.5 py-0.5 border border-white/15 text-[#8E8D8A]">LIVE ENGINE</span>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-[#111114] border border-white/10 p-1" role="tablist">
+        <button id="nav-audit" type="button" role="tab" aria-selected="true" class="nav-pill active cursor-pointer">Audit Deck</button>
+        <button id="nav-live" type="button" role="tab" aria-selected="false" class="nav-pill cursor-pointer">Live Scan</button>
+        <button id="nav-lab" type="button" role="tab" aria-selected="false" class="nav-pill cursor-pointer">Ablation Lab</button>
+      </nav>
+
+      <div id="top-telemetry" class="hidden lg:flex items-center gap-4 mono text-[11px] text-[#8E8D8A]">
+        <span>Loading model metrics...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1380px] mx-auto px-4 sm:px-7 py-6 sm:py-8">
+
+    <!-- VIEW 1: AUDIT DECK -->
+    <section id="view-audit">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+        <div>
+          <div class="mono text-[11px] tracking-[0.18em] uppercase text-[#D4FF00] mb-2">
+            01 // DOM TELEMETRY &amp; MANIPULATION FORENSICS
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[0.98] text-[#F4F2ED]">
+            Expose deceptive UX<br/>
+            <span class="text-[#8E8D8A] font-medium">in pixels, contrast, and copy.</span>
+          </h1>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <label class="inline-flex items-center gap-2 px-3 py-2 bg-[#111114] border border-white/10 mono text-[11px] text-[#8E8D8A] cursor-pointer select-none">
+            <input id="chk-seed" type="checkbox" class="accent-[#D4FF00] w-3.5 h-3.5" />
+            <span>INCLUDE SEED (is_seed=1)</span>
+          </label>
+          <select id="page-select"
+            class="bg-[#111114] border border-white/20 px-3.5 py-2 mono text-xs text-[#F4F2ED] focus:outline-none focus:border-[#D4FF00] min-w-[270px]">
+          </select>
+        </div>
+      </div>
+
+      <!-- ROW 1: HERO BENTO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+        <div class="lg:col-span-4 bento-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="mono text-[10px] tracking-[0.14em] uppercase text-[#8E8D8A]">MANIPULATION INDEX</span>
+              <span id="provenance-badge" class="mono text-[10px] tracking-wider uppercase px-2 py-0.5 bg-[#FF3B30]/15 text-[#FF3B30] border border-[#FF3B30]/40">--</span>
+            </div>
+
+            <div class="flex items-center gap-5 my-2">
+              <div class="relative w-32 h-32 flex-shrink-0">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(244,242,237,0.09)" stroke-width="8" />
+                  <circle id="gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#FF3B30" stroke-width="8"
+                    stroke-linecap="butt" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+                    style="transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="hero-score" class="text-3xl font-extrabold tracking-tight text-[#F4F2ED] leading-none">--</span>
+                  <span class="mono text-[10px] text-[#8E8D8A] mt-1">/ 100</span>
+                </div>
+              </div>
+
+              <div class="min-w-0 space-y-2.5 flex-1">
+                <div>
+                  <div class="mono text-[10px] uppercase tracking-wider text-[#8E8D8A]">DOMINANT PATTERN</div>
+                  <div id="hero-pattern" class="text-xl font-bold text-[#F4F2ED] capitalize truncate">--</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                  <div>
+                    <div class="mono text-[10px] text-[#8E8D8A]">FLAGGED</div>
+                    <div id="hero-flagged" class="mono text-lg font-bold text-[#D4FF00]">0</div>
+                  </div>
+                  <div>
+                    <div class="mono text-[10px] text-[#8E8D8A]">SCANNED</div>
+                    <div id="hero-total" class="mono text-lg font-bold text-[#F4F2ED]">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="mono text-[10px] tracking-[0.12em] uppercase text-[#8E8D8A] mb-2.5">FLAGGED CLASS MIX</div>
+            <div id="pattern-mix" class="space-y-2"></div>
+            <div id="hero-url" class="mono text-[10px] text-[#8E8D8A] mt-4 pt-3 border-t border-white/10 truncate"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bento-card p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <span class="mono text-[10px] tracking-[0.14em] uppercase text-[#D4FF00]">VISUAL SPECIMEN // 1366x900</span>
+              <span id="cursor-coords" class="hidden sm:inline-block mono text-[10px] text-[#8E8D8A]">X: 0px  Y: 0px</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="mono text-[10px] text-[#8E8D8A] hidden md:inline">CLICK ANY RED BOX FOR REAL SHAP</span>
+              <button id="btn-toggle-xray" type="button"
+                class="mono text-[10px] tracking-wider uppercase px-2.5 py-1 bg-[#D4FF00] text-[#09090B] font-semibold cursor-pointer">
+                X-RAY: ON
+              </button>
+            </div>
+          </div>
+
+          <div id="specimen-stage" class="flex-1 bg-[#0D0D10] border border-white/10 relative overflow-hidden min-h-[290px] flex items-center justify-center">
+            <span class="mono text-xs text-[#8E8D8A]">Select an audited page to inspect.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2: FLAGGED NODES + LIVE SHAP + WCAG SWATCH -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+        <div class="lg:col-span-7 bento-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="mono text-[10px] tracking-[0.14em] uppercase text-[#8E8D8A]">EXTRACTED DOM NODES</span>
+              <h2 class="text-lg font-bold text-[#F4F2ED]">Flagged Elements Queue</h2>
+            </div>
+            <span class="mono text-[10px] text-[#8E8D8A]">CLICK ROW TO INSPECT</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-[#111114] border-b border-white/15 mono text-[10px] uppercase tracking-wider text-[#8E8D8A]">
+                <tr>
+                  <th class="py-2 pr-3">Tag</th>
+                  <th class="py-2 px-2">UI Copy</th>
+                  <th class="py-2 px-2">Pattern</th>
+                  <th class="py-2 px-2 text-right">Conf</th>
+                  <th class="py-2 px-2 text-right">Contrast</th>
+                  <th class="py-2 pl-2 text-right">Area/CTA</th>
+                </tr>
+              </thead>
+              <tbody id="nodes-tbody" class="text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="mono text-[10px] tracking-[0.14em] uppercase text-[#D4FF00]">LIVE SHAP ATTRIBUTION</span>
+              <span id="selected-node-tag" class="mono text-[10px] text-[#8E8D8A]">--</span>
+            </div>
+            <h2 id="shap-heading" class="text-base font-bold text-[#F4F2ED] truncate mb-3">Select a flagged node</h2>
+
+            <div class="grid grid-cols-12 gap-3 p-3 bg-[#17171C] border border-white/10 mb-4 items-center">
+              <div class="col-span-5">
+                <div id="wcag-swatch" class="px-3 py-2 text-center text-xs font-semibold border border-white/15 truncate">
+                  --
+                </div>
+              </div>
+              <div class="col-span-7 flex items-center justify-between gap-2">
+                <div>
+                  <div class="mono text-[9.5px] text-[#8E8D8A] uppercase">WCAG 2.1 CONTRAST</div>
+                  <div id="wcag-ratio-val" class="mono text-base font-bold text-[#F4F2ED]">--</div>
+                </div>
+                <span id="wcag-badge" class="mono text-[10px] font-semibold px-2 py-0.5 border">--</span>
+              </div>
+            </div>
+
+            <div class="relative h-56">
+              <canvas id="shap-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="node-metrics-strip" class="grid grid-cols-3 gap-2 pt-3 mt-3 border-t border-white/10 mono text-[11px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE SCAN -->
+    <section id="view-live" class="hidden">
+      <div class="max-w-4xl">
+        <div class="mono text-[11px] tracking-[0.18em] uppercase text-[#D4FF00] mb-2">
+          02 // REAL-TIME PLAYWRIGHT CHROMIUM ENGINE
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F4F2ED] mb-3">
+          Run a live forensic scan.
+        </h1>
+        <p class="text-sm text-[#8E8D8A] mb-6 max-w-2xl">
+          Enter any public URL. Headless Chromium renders JavaScript popups, captures a 1366x900 viewport screenshot, writes DOM telemetry to SQLite, and scores every interactive node live.
+        </p>
+
+        <div class="bento-card p-5 mb-5">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="live-url-input" type="text" value="https://www.nytimes.com/subscription"
+              placeholder="https://example.com"
+              class="flex-1 bg-[#09090B] border border-white/20 px-4 py-3 mono text-sm text-[#F4F2ED] focus:outline-none focus:border-[#D4FF00]" />
+            <button id="btn-live-scan" type="button"
+              class="px-6 py-3 bg-[#D4FF00] hover:bg-[#e5ff54] text-[#09090B] mono text-xs font-bold tracking-wider uppercase transition cursor-pointer flex-shrink-0">
+              EXECUTE SCAN
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-3 mono text-[11px] text-[#8E8D8A]">
+            <span>PRESETS:</span>
+            <button type="button" data-preset="https://www.nytimes.com/subscription" class="preset-btn px-2 py-0.5 bg-[#17171C] hover:text-[#D4FF00] border border-white/10 cursor-pointer">nytimes.com/subscription</button>
+            <button type="button" data-preset="https://www.coursera.org/courseraplus" class="preset-btn px-2 py-0.5 bg-[#17171C] hover:text-[#D4FF00] border border-white/10 cursor-pointer">coursera.org/courseraplus</button>
+            <button type="button" data-preset="https://www.canva.com/pricing/" class="preset-btn px-2 py-0.5 bg-[#17171C] hover:text-[#D4FF00] border border-white/10 cursor-pointer">canva.com/pricing</button>
+          </div>
+        </div>
+
+        <div id="live-terminal" class="hidden bento-card p-5 mono text-xs text-[#D4FF00] space-y-1.5 relative overflow-hidden">
+          <div id="live-scan-line" class="scan-line hidden"></div>
+          <div id="live-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ABLATION LAB -->
+    <section id="view-lab" class="hidden">
+      <div class="mb-7">
+        <div class="mono text-[11px] tracking-[0.18em] uppercase text-[#D4FF00] mb-2">
+          03 // EXPERIMENTAL RIGOR &amp; 5-FOLD DOMAIN ABLATION
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F4F2ED]">
+          Proving what actually drives accuracy.
+        </h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+        <div class="lg:col-span-7 bento-card p-6">
+          <div class="mono text-[10px] uppercase tracking-wider text-[#8E8D8A] mb-1">5-FOLD GROUPKFOLD BY DOMAIN</div>
+          <h2 class="text-xl font-bold text-[#F4F2ED] mb-4">Text-Only vs. Visual/DOM-Only vs. Hybrid</h2>
+          <div class="relative h-72">
+            <canvas id="ablation-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card p-6">
+          <div class="mono text-[10px] uppercase tracking-wider text-[#D4FF00] mb-3">MODEL BENCHMARK (LOCAL RUN)</div>
+          <div id="lab-models" class="space-y-3 mb-5"></div>
+          <div class="mono text-[10px] uppercase tracking-wider text-[#FF3B30] mb-2">DIAGNOSTIC NOTES</div>
+          <ul class="text-xs text-[#A1A1AA] space-y-2 leading-relaxed">
+            <li><strong class="text-[#F4F2ED]">Domain-grouped splits:</strong> All CV and holdout folds keep entire websites isolated to prevent template leakage.</li>
+            <li><strong class="text-[#F4F2ED]">Known real-world edge cases:</strong> Small gray metadata pills mimic buried opt-out geometry, and CSS gradients fall back to solid ancestor colors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentAudit = null;
+    let selectedElIdx = 0;
+    let xrayEnabled = true;
+    let shapChart = null;
+    let ablationChart = null;
+    let metaCache = null;
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    async function loadMeta() {
+      const res = await fetch("/api/meta");
+      metaCache = await res.json();
+      const top = document.getElementById("top-telemetry");
+      if (metaCache.metrics) {
+        const m = metaCache.metrics;
+        const sel = m.selected_model;
+        const hf1 = m.models[sel].holdout_macro_f1.toFixed(4);
+        top.innerHTML = `
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#D4FF00] inline-block"></span>
+            <span class="text-[#F4F2ED]">${escapeHtml(sel).toUpperCase()}</span>
+          </span>
+          <span>${m.total_labeled_elements} NODES / ${m.total_domains} DOMAINS</span>
+          <span class="text-[#D4FF00] font-semibold">F1 ${hf1}</span>
+        `;
+      } else {
+        top.innerHTML = `<span>Run python -m src.train first</span>`;
+      }
+    }
+
+    async function loadPageList(selectPageId = null) {
+      const includeSeed = document.getElementById("chk-seed").checked;
+      const res = await fetch(`/api/pages?include_seed=${includeSeed}`);
+      const pages = await res.json();
+      const sel = document.getElementById("page-select");
+      sel.innerHTML = "";
+
+      if (!pages.length) {
+        document.getElementById("specimen-stage").innerHTML =
+          `<span class="mono text-xs text-[#8E8D8A]">No pages found. Toggle INCLUDE SEED or run a Live Scan.</span>`;
+        document.getElementById("nodes-tbody").innerHTML = "";
+        return;
+      }
+
+      pages.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(p.page_id);
+        const sc = p.manipulation_score !== null ? Number(p.manipulation_score).toFixed(1) : "N/A";
+        opt.textContent = `#${p.page_id}  //  ${p.domain}  (${sc})`;
+        sel.appendChild(opt);
+        if (selectPageId !== null && p.page_id === selectPageId) opt.selected = true;
+        else if (selectPageId === null && idx === 0) opt.selected = true;
+      });
+
+      await loadPageAudit(Number(sel.value));
+    }
+
+    async function loadPageAudit(pageId) {
+      const res = await fetch(`/api/pages/${pageId}`);
+      if (!res.ok) return;
+      currentAudit = await res.json();
+      selectedElIdx = 0;
+
+      const score = Number(currentAudit.summary.manipulation_score);
+      const offset = 314.16 * (1 - Math.min(100, Math.max(0, score)) / 100);
+      const arc = document.getElementById("gauge-arc");
+      arc.style.strokeDashoffset = offset.toFixed(2);
+      arc.style.stroke = score >= 50 ? "#FF3B30" : "#D4FF00";
+
+      document.getElementById("hero-score").textContent = score.toFixed(1);
+      document.getElementById("hero-pattern").textContent = currentAudit.summary.top_pattern.replace(/_/g, " ");
+      document.getElementById("hero-flagged").textContent = String(currentAudit.elements.length);
+      document.getElementById("hero-total").textContent = String(currentAudit.total_nodes);
+      document.getElementById("hero-url").textContent = `TARGET // ${currentAudit.url}`;
+
+      const badge = document.getElementById("provenance-badge");
+      if (currentAudit.is_seed) {
+        badge.textContent = "SEED (SYNTHETIC)";
+        badge.className = "mono text-[10px] tracking-wider uppercase px-2 py-0.5 bg-white/5 text-[#8E8D8A] border border-white/15";
+      } else {
+        badge.textContent = "LIVE SCRAPE";
+        badge.className = "mono text-[10px] tracking-wider uppercase px-2 py-0.5 bg-[#FF3B30]/15 text-[#FF3B30] border border-[#FF3B30]/40";
+      }
+
+      const counts = {};
+      currentAudit.elements.forEach((e) => { counts[e.predicted_pattern] = (counts[e.predicted_pattern] || 0) + 1; });
+      const tot = Math.max(1, currentAudit.elements.length);
+      document.getElementById("pattern-mix").innerHTML = Object.entries(counts).map(([pat, cnt]) => {
+        const pct = Math.round((cnt / tot) * 100);
+        return `
+          <div>
+            <div class="flex justify-between mono text-[10px] mb-1">
+              <span class="text-[#F4F2ED]">${escapeHtml(pat)}</span>
+              <span class="text-[#8E8D8A]">${cnt} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1 bg-white/10"><div class="h-full bg-[#D4FF00]" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("") || `<div class="mono text-[11px] text-[#8E8D8A]">No dark patterns flagged.</div>`;
+
+      renderSpecimen();
+      renderTable();
+      if (currentAudit.elements.length) {
+        await selectElement(0);
+      }
+    }
+
+    function renderSpecimen() {
+      const stage = document.getElementById("specimen-stage");
+      stage.classList.toggle("xray-off", !xrayEnabled);
+
+      if (!currentAudit.screenshot_url) {
+        stage.innerHTML = `
+          <div class="p-8 text-center">
+            <div class="mono text-xs text-[#8E8D8A] mb-1">NO VIEWPORT SCREENSHOT STORED FOR THIS RECORD</div>
+            <div class="text-xs text-[#66635B]">Run a Live Scan (or re-scrape this URL) to capture a 1366x900 visual specimen with clickable bounding boxes.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const boxesHtml = currentAudit.elements.map((el, idx) => {
+        if (el.box_x_px === null || el.box_y_px === null || el.box_width_px <= 2 || el.box_height_px <= 2) return "";
+        if (el.box_y_px + el.box_height_px < 0 || el.box_y_px > 900 || el.box_x_px + el.box_width_px < 0 || el.box_x_px > 1366) return "";
+        const leftPct = Math.max(0, (el.box_x_px / 1366) * 100);
+        const topPct = Math.max(0, (el.box_y_px / 900) * 100);
+        const widthPct = Math.min(100 - leftPct, (el.box_width_px / 1366) * 100);
+        const heightPct = Math.min(100 - topPct, (el.box_height_px / 900) * 100);
+        return `
+          <div data-box-idx="${idx}" class="overlay-box ${idx === selectedElIdx ? "active-box" : ""}"
+            style="left:${leftPct.toFixed(2)}%; top:${topPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%; height:${heightPct.toFixed(2)}%;">
+            <div class="overlay-tag">${escapeHtml(el.predicted_pattern)} (${el.confidence.toFixed(2)})</div>
+          </div>
+        `;
+      }).join("");
+
+      stage.innerHTML = `
+        <div class="relative w-full">
+          <img src="${currentAudit.screenshot_url}" alt="Captured webpage viewport" class="w-full h-auto block select-none" />
+          ${boxesHtml}
+        </div>
+      `;
+
+      stage.querySelectorAll("[data-box-idx]").forEach((box) => {
+        box.addEventListener("click", () => selectElement(Number(box.dataset.boxIdx)));
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("nodes-tbody");
+      tbody.innerHTML = currentAudit.elements.map((el, idx) => `
+        <tr data-el-idx="${idx}" class="node-row cursor-pointer ${idx === selectedElIdx ? "selected" : ""}">
+          <td class="py-2.5 pr-3 mono text-[11px] text-[#8E8D8A]">&lt;${escapeHtml(el.tag_name)}&gt;</td>
+          <td class="py-2.5 px-2 text-[#F4F2ED] max-w-[230px] truncate" title="${escapeHtml(el.text_content)}">${escapeHtml(el.text_content)}</td>
+          <td class="py-2.5 px-2">
+            <span class="mono text-[10px] px-1.5 py-0.5 bg-[#FF3B30]/15 text-[#FF3B30] border border-[#FF3B30]/35">${escapeHtml(el.predicted_pattern)}</span>
+          </td>
+          <td class="py-2.5 px-2 text-right mono text-[11px] text-[#F4F2ED]">${el.confidence.toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right mono text-[11px] ${el.contrast_ratio < 3.0 ? "text-[#FF3B30] font-bold" : "text-[#8E8D8A]"}">${el.contrast_ratio.toFixed(2)}</td>
+          <td class="py-2.5 pl-2 text-right mono text-[11px] text-[#D4FF00]">${el.area_vs_max_cta_ratio.toFixed(3)}x</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => selectElement(Number(tr.dataset.elIdx)));
+      });
+    }
+
+    async function selectElement(idx) {
+      if (!currentAudit || idx < 0 || idx >= currentAudit.elements.length) return;
+      selectedElIdx = idx;
+      const el = currentAudit.elements[idx];
+
+      document.querySelectorAll("#nodes-tbody tr").forEach((tr) => {
+        tr.classList.toggle("selected", Number(tr.dataset.elIdx) === idx);
+      });
+      document.querySelectorAll("#specimen-stage [data-box-idx]").forEach((b) => {
+        b.classList.toggle("active-box", Number(b.dataset.boxIdx) === idx);
+      });
+
+      document.getElementById("selected-node-tag").textContent = `<${el.tag_name}>`;
+      const shortTxt = el.text_content.length <= 44 ? el.text_content : el.text_content.slice(0, 41) + "...";
+      document.getElementById("shap-heading").textContent = `"${shortTxt}"`;
+
+      const swatch = document.getElementById("wcag-swatch");
+      swatch.textContent = el.text_content.slice(0, 18);
+      swatch.style.color = el.text_color_rgb || "#000000";
+      swatch.style.backgroundColor = el.bg_color_rgb || "#FFFFFF";
+
+      document.getElementById("wcag-ratio-val").textContent = `${el.contrast_ratio.toFixed(2)} : 1`;
+      const badge = document.getElementById("wcag-badge");
+      const failsAA = el.contrast_ratio < 4.5;
+      badge.textContent = failsAA ? "FAIL AA" : "PASS AA";
+      badge.className = failsAA
+        ? "mono text-[10px] font-semibold px-2 py-0.5 border border-[#FF3B30] text-[#FF3B30] bg-[#FF3B30]/10"
+        : "mono text-[10px] font-semibold px-2 py-0.5 border border-[#D4FF00] text-[#D4FF00] bg-[#D4FF00]/10";
+
+      document.getElementById("node-metrics-strip").innerHTML = `
+        <div><span class="text-[#8E8D8A] block text-[9.5px]">FONT SIZE</span><span class="text-[#F4F2ED] font-semibold">${el.font_size_px.toFixed(1)} px</span></div>
+        <div><span class="text-[#8E8D8A] block text-[9.5px]">FONT / CTA</span><span class="text-[#F4F2ED] font-semibold">${el.font_vs_primary_btn_ratio.toFixed(2)}x</span></div>
+        <div><span class="text-[#8E8D8A] block text-[9.5px]">AREA / CTA</span><span class="text-[#D4FF00] font-semibold">${el.area_vs_max_cta_ratio.toFixed(3)}x</span></div>
+      `;
+
+      const res = await fetch(`/api/pages/${currentAudit.page_id}/explain/${el.element_id}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const sorted = [...data.drivers].sort((a, b) => a.val - b.val);
+
+      const canvas = document.getElementById("shap-canvas");
+      if (shapChart) shapChart.destroy();
+      shapChart = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: sorted.map((d) => d.feature),
+          datasets: [{
+            data: sorted.map((d) => d.val),
+            backgroundColor: sorted.map((d) => (d.val > 0 ? "#FF3B30" : "#4B83F2")),
+            barThickness: 14
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              grid: { color: "rgba(244,242,237,0.07)" },
+              ticks: { color: "#8E8D8A", font: { family: "JetBrains Mono", size: 10 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: "#F4F2ED", font: { family: "JetBrains Mono", size: 10.5 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderLab() {
+      if (!metaCache) return;
+      const modelsBox = document.getElementById("lab-models");
+      if (metaCache.metrics) {
+        const sel = metaCache.metrics.selected_model;
+        modelsBox.innerHTML = Object.entries(metaCache.metrics.models).map(([name, info]) => {
+          const isSel = name === sel;
+          return `
+            <div class="p-3.5 bg-[#17171C] border ${isSel ? "border-[#D4FF00]/60" : "border-white/10"}">
+              <div class="flex justify-between items-baseline">
+                <span class="font-bold text-sm text-[#F4F2ED]">${escapeHtml(name)}</span>
+                <span class="mono text-[10px] px-1.5 py-0.5 ${isSel ? "bg-[#D4FF00] text-[#09090B] font-bold" : "text-[#8E8D8A]"}">${isSel ? "SELECTED" : "BENCHMARK"}</span>
+              </div>
+              <div class="mono text-xs text-[#8E8D8A] mt-1.5">5-Fold CV F1: <span class="text-[#F4F2ED] font-semibold">${info.cv_macro_f1.toFixed(4)}</span> | Holdout F1: <span class="text-[#D4FF00] font-semibold">${info.holdout_macro_f1.toFixed(4)}</span></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (metaCache.ablation) {
+        const ab = metaCache.ablation;
+        const canvas = document.getElementById("ablation-canvas");
+        if (ablationChart) ablationChart.destroy();
+        ablationChart = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: ["5-Fold Macro F1", "Misdirection F1", "Hidden Costs F1", "Urgency F1"],
+            datasets: [
+              { label: "Text Only", data: [ab.text_only.cv_macro_f1, ab.text_only.misdirection_f1, ab.text_only.hidden_costs_f1, ab.text_only.urgency_scarcity_f1], backgroundColor: "rgba(244,242,237,0.35)" },
+              { label: "Visual/DOM Only", data: [ab.visual_dom_only.cv_macro_f1, ab.visual_dom_only.misdirection_f1, ab.visual_dom_only.hidden_costs_f1, ab.visual_dom_only.urgency_scarcity_f1], backgroundColor: "#4B83F2" },
+              { label: "Hybrid (Text + DOM)", data: [ab.hybrid_text_and_dom.cv_macro_f1, ab.hybrid_text_and_dom.misdirection_f1, ab.hybrid_text_and_dom.hidden_costs_f1, ab.hybrid_text_and_dom.urgency_scarcity_f1], backgroundColor: "#D4FF00" }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: "#F4F2ED", font: { family: "JetBrains Mono", size: 11 } } } },
+            scales: {
+              y: { min: 0.6, max: 1.0, grid: { color: "rgba(244,242,237,0.08)" }, ticks: { color: "#8E8D8A", font: { family: "JetBrains Mono", size: 10 } } },
+              x: { grid: { display: false }, ticks: { color: "#F4F2ED", font: { family: "JetBrains Mono", size: 10.5 } } }
+            }
+          }
+        });
+      }
+    }
+
+    const views = {
+      audit: { btn: document.getElementById("nav-audit"), sec: document.getElementById("view-audit") },
+      live: { btn: document.getElementById("nav-live"), sec: document.getElementById("view-live") },
+      lab: { btn: document.getElementById("nav-lab"), sec: document.getElementById("view-lab") }
+    };
+
+    function switchView(key) {
+      Object.entries(views).forEach(([k, obj]) => {
+        const active = k === key;
+        obj.btn.classList.toggle("active", active);
+        obj.btn.setAttribute("aria-selected", String(active));
+        obj.sec.classList.toggle("hidden", !active);
+      });
+      if (key === "lab") renderLab();
+    }
+
+    views.audit.btn.addEventListener("click", () => switchView("audit"));
+    views.live.btn.addEventListener("click", () => switchView("live"));
+    views.lab.btn.addEventListener("click", () => switchView("lab"));
+
+    document.getElementById("btn-toggle-xray").addEventListener("click", (e) => {
+      xrayEnabled = !xrayEnabled;
+      e.target.textContent = xrayEnabled ? "X-RAY: ON" : "X-RAY: OFF";
+      e.target.className = xrayEnabled
+        ? "mono text-[10px] tracking-wider uppercase px-2.5 py-1 bg-[#D4FF00] text-[#09090B] font-semibold cursor-pointer"
+        : "mono text-[10px] tracking-wider uppercase px-2.5 py-1 bg-[#17171C] text-[#8E8D8A] border border-white/15 cursor-pointer";
+      document.getElementById("specimen-stage").classList.toggle("xray-off", !xrayEnabled);
+    });
+
+    document.getElementById("specimen-stage").addEventListener("mousemove", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / Math.max(1, rect.width)) * 1366);
+      const y = Math.round(((e.clientY - rect.top) / Math.max(1, rect.height)) * 900);
+      document.getElementById("cursor-coords").textContent = `X: ${x}px  Y: ${y}px`;
+    });
+
+    document.getElementById("chk-seed").addEventListener("change", () => loadPageList());
+    document.getElementById("page-select").addEventListener("change", (e) => loadPageAudit(Number(e.target.value)));
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => { document.getElementById("live-url-input").value = btn.dataset.preset; });
+    });
+
+    document.getElementById("btn-live-scan").addEventListener("click", async () => {
+      const url = document.getElementById("live-url-input").value.trim();
+      if (!url) return;
+      const term = document.getElementById("live-terminal");
+      const log = document.getElementById("live-log");
+      const line = document.getElementById("live-scan-line");
+      term.classList.remove("hidden");
+      line.classList.remove("hidden");
+      log.innerHTML = `<div>[RUNNING] Launching headless Chromium for ${escapeHtml(url)}...</div>`;
+
+      try {
+        const res = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+        line.classList.add("hidden");
+        if (!res.ok) {
+          log.innerHTML += `<div class="text-[#FF3B30]">[ERROR] ${escapeHtml(data.detail || "Scan failed")}</div>`;
+          return;
+        }
+        log.innerHTML += `<div class="text-[#F4F2ED]">[DONE] Scraped ${data.elements_count} nodes (HTTP ${data.http_status}) -> Score ${data.summary.manipulation_score}/100. Opening Audit Deck...</div>`;
+        setTimeout(async () => {
+          await loadPageList(data.page_id);
+          switchView("audit");
+        }, 500);
+      } catch (err) {
+        line.classList.add("hidden");
+        log.innerHTML += `<div class="text-[#FF3B30]">[ERROR] ${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    (async function init() {
+      await loadMeta();
+      await loadPageList();
+    })();
+  </script>
+</body>
+</html>
